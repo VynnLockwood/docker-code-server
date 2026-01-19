@@ -1,0 +1,9 @@
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared-tunnel
+    restart: unless-stopped
+    # สั่งให้รันคำสั่ง tunnel ไปที่ port 9092
+    command: tunnel --url http://127.0.0.1:9092
+    # สำคัญมาก! บรรทัดนี้ทำให้ Container มองเห็น Port 9092 บนเครื่อง Linux ของคุณ
+    network_mode: "host"
